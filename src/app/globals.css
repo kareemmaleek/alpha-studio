@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bgCanvas: #f4f1ea;
+  --bgSubtle: #e7e2d7;
+  --bgInverse: #0e0e0d;
+  --accentPrimary: #b84222;
+  --accentHover: #9a3519;
+  --accentOnDark: #e06441;
+  --textPrimary: #0e0e0d;
+  --textSecondary: #f4f1ea;
+  --textMuted: #666159;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-dm-sans: var(--font-dm-sans), sans-serif;
+  --color-textPrimary: var(--textPrimary);
+  --color-textSecondary: var(--textSecondary);
+  --color-textMuted: var(--textMuted);
+  --color-bgCanvas: var(--bgCanvas);
+  --color-bgSubtle: var(--bgSubtle);
+  --color-bgInverse: var(--bgInverse);
+  --color-accentPrimary: var(--accentPrimary);
+  --color-accentHover: var(--accentHover);
+  --color-accentOnDark: var(--accentOnDark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+  background: var(--bgCanvas);
+  color: var(--bgInverse);
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* Hidden initial states so there is no flash before GSAP runs */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-meta],
+  [data-hero-line],
+  [data-hero-cta],
+  [data-works-head] > *,
+  [data-work-meta],
+  [data-studio-eyebrow],
+  [data-studio-line],
+  [data-studio-body],
+  [data-studio-stat],
+  [data-services-intro],
+  [data-service-title],
+  [data-service-meta],
+  [data-process-eyebrow],
+  [data-process-title],
+  [data-process-desc],
+  [data-process-num],
+  [data-process-content],
+  [data-process-dot],
+  [data-inquiries-eyebrow],
+  [data-inquiries-line],
+  [data-inquiries-item],
+  [data-inquiries-rule] { opacity: 0; visibility: hidden; }
+  [data-hero-img] { clip-path: inset(0% 100% 0% 0%); }
+  [data-work-frame] { clip-path: inset(100% 0% 0% 0%); }
 }
